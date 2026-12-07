@@ -1,0 +1,84 @@
+/* Styles for the SEO landing pages ONLY. Everything is scoped under .seoPage so the
+   existing homepage and globals.css are untouched. These rules only fill gaps for
+   elements the homepage does not have (breadcrumb, link-style buttons, always-in-DOM FAQ answers). */
+
+.seoPage .crumbs{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+.seoPage .crumbs li+li:before{content:'/';margin-right:8px;color:var(--line)}
+.seoPage .crumbs a{border-bottom:1px solid rgba(18,57,52,.35)}
+.seoPage .crumbs li[aria-current]{color:var(--ink);font-weight:600}
+
+/* links that reuse button looks */
+.seoPage 
+.seoPage 
+
+/* intro section: reuse .mission grid, with body copy */
+.seoPage .seoIntro h2{font-size:clamp(44px,5.2vw,80px)}
+.seoPage .seoIntroText{font-size:18px;line-height:1.75;color:var(--muted);max-width:720px}
+.seoPage .seoStatus{font-size:14px;line-height:1.7;color:var(--ink);max-width:720px;border-left:2px solid var(--green);padding-left:16px}
+
+/* h1 slightly smaller so long service names fit on one line */
+@media (min-width:951px){.seoPage .hero h1{font-size:clamp(38px,3.9vw,64px)}}
+
+/* FAQ answers stay in the DOM (for crawlers) but hidden until opened */
+.seoPage .faqAnswer[hidden]{display:none}
+
+.seoPage .seoOtherCity{font-size:15px}
+.seoPage .seoOtherCity a{border-bottom:1px solid;padding-bottom:2px}
+
+/* faq link row spacing on small screens already handled by globals */
+
+/* location toggle (two crawlable links) */
+.seoPage .seoToggleBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 7vw 0;font-size:13px;color:var(--muted)}
+.seoPage .seoToggleBar span{letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.seoPage .seoToggle{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seoPage .seoToggle a{padding:9px 22px;font-size:14px;font-weight:600;color:var(--ink)}
+.seoPage .seoToggle a.current{background:var(--ink);color:var(--paper)}
+.seoPage .seoToggle a:not(.current):hover{background:rgba(18,57,52,.08)}
+/* the global "nav a:after" underline must not apply to the toggle bar */
+.seoPage .seoToggleBar a:after{display:none}
+
+/* bullet lists inside the three info cards */
+.seoPage .seoList{margin:12px 0 0;padding-left:18px;line-height:1.65;color:var(--muted)}
+.seoPage .seoList li{margin-bottom:6px}
+
+/* why choose */
+.seoPage .seoWhy{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:40px;padding:70px 7vw}
+.seoPage .seoWhy h2{font-size:clamp(32px,3.6vw,52px);margin:0 0 24px}
+.seoPage .seoWhyGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+.seoPage .seoWhyGrid h3{margin:0 0 6px;font-size:18px}
+.seoPage .seoWhyGrid p{margin:0;line-height:1.7;color:var(--muted)}
+
+/* other services: plain text links, current service highlighted, no arrows */
+.seoPage .seoOther{padding:10px 7vw 70px}
+.seoPage .seoOther h2{font-size:clamp(28px,3.2vw,44px);margin:0 0 20px}
+.seoPage .seoOther ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.seoPage .seoOther a{border-bottom:1px solid rgba(18,57,52,.4);padding-bottom:2px}
+.seoPage .seoOther a:hover{border-bottom-color:var(--ink)}
+.seoPage .seoOther .current{font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.seoPage .seoOther p{margin:0;color:var(--muted)}
+
+/* feedback */
+.seoPage .seoFeedback{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;padding:70px 7vw;border-top:1px solid var(--line)}
+.seoPage .seoFeedback h2{font-size:clamp(34px,4vw,60px);margin:10px 0 16px}
+.seoPage .seoFeedbackIntro p{color:var(--muted);line-height:1.7;max-width:380px}
+.seoPage .seoFeedbackForm{display:flex;flex-direction:column;gap:16px}
+.seoPage .seoFeedbackForm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.seoPage .seoFeedbackForm textarea,.seoPage .seoFeedbackForm input{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+.seoPage .seoFeedbackRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seoPage .seoStars{display:flex;align-items:center;gap:4px}
+.seoPage .seoStars button{background:none;border:0;cursor:pointer;font-size:30px;color:#cfd3c8;padding:2px;line-height:1}
+.seoPage .seoStars button.on{color:#e0a800}
+.seoPage .seoStarsText{margin-left:10px;font-size:13px;color:var(--muted)}
+.seoPage .seoFeedbackForm .darkBtn{align-self:flex-start}
+.seoPage .seoFeedbackForm .darkBtn:disabled{opacity:.6;cursor:default}
+.seoPage .seoHoneypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.seoPage .seoFeedbackMsg{margin:0;font-size:14px}
+.seoPage .seoFeedbackMsg.success{color:#1d6b3a}
+.seoPage .seoFeedbackMsg.error{color:#b3261e}
+
+@media (max-width:950px){
+  .seoPage .seoToggleBar{padding:14px 6vw 0}
+  .seoPage .seoWhy,.seoPage .seoFeedback{grid-template-columns:1fr;gap:20px;padding:50px 6vw}
+  .seoPage .seoWhyGrid,.seoPage .seoFeedbackRow{grid-template-columns:1fr}
+  .seoPage .seoOther{padding:10px 6vw 50px}
+}
